@@ -1,89 +1,63 @@
-LİBRARY DESK MANAGEMNT SYSTEM (Kiosk)
+# Library Table Management Database System
 
-This project is a Library Desk Management System designed for libraries where users occupy desks through a kiosk system.
-The system manages desk availability, records user sessions, and ensures that each desk can only be used for a limited time.
+## Project Description
 
-The project is implemented using Oracle SQL and PL/SQL and demonstrates database design, triggers, and stored procedures.
+This project is a relational database system developed using **Oracle SQL** to manage a library study area table system. The database tracks users, user types, table locations, and seating sessions.
 
-Project Purpose
+The system allows users to sit at a table for a limited time and automatically updates the table status through triggers and procedures.
 
-Libraries often need a system to manage desk usage efficiently.
-This project aims to:
+## Features
 
-Track which user is sitting at which desk
+* Management of different **user types** (student, staff, guest)
+* Tracking **library tables and their locations**
+* Automatic **table status updates using triggers**
+* **Seating procedure** for assigning users to tables
+* **Session tracking** with start and end times
+* Automatic table release after a specified duration
 
-Limit desk usage to 90 minutes
-
-Automatically update desk availability
-
-Prevent a user from occupying more than one desk at the same time
-
-Keep a record of all desk usage sessions
-
-Database Structure
+## Database Structure
 
 The system consists of the following main tables:
 
-KULLANICI_TIPLERI
-Stores different user types such as student, staff, and guest.
+* **KULLANICI_TIPLERI** – Stores different types of users
+* **KULLANICILAR** – Stores user information
+* **KONUMLAR** – Stores library floor or location information
+* **MASALAR** – Stores table information and current status
+* **FIS_KAYITLARI** – Stores table usage sessions
 
-KULLANICILAR
-Stores user information including ID, name, and user type.
+## Automation
 
-KONUMLAR
-Represents the locations of desks in the library (floors or sections).
+The system uses **triggers and procedures** to automate operations:
 
-MASALAR
-Stores desk information and their current status (available or occupied).
+### Triggers
 
-FIS_KAYITLARI
-Stores session records when a user occupies a desk.
+* Automatically updates table status when a new session is created
+* Clears table information when the session time expires
 
-System Logic
-Desk Assignment
+### Procedure
 
-When a user sits at a desk:
+`OTURT_KULLANICI`
 
-A new session record is inserted into FIS_KAYITLARI
+This procedure assigns a user to a table and ensures that the user does not already have an active session.
 
-A trigger automatically updates the MASALAR table
+## Technologies Used
 
-The desk status becomes occupied
+* Oracle SQL
+* PL/SQL
+* Relational Database Design
 
-90 Minute Usage Rule
+## Sample Data
 
-Each desk can be used for a maximum of 90 minutes.
+The database includes:
 
-When the time expires:
+* Multiple user types
+* Over 100 tables distributed across different floors
+* Sample users and table session records for testing
 
-The desk becomes available again
+## Purpose of the Project
 
-The session record is marked as inactive
+The aim of this project is to demonstrate **database design, relational modeling, and database automation using SQL and PL/SQL**.
 
-Stored Procedure
+## Author
 
-The system includes a stored procedure called OTURT_KULLANICI.
-
-This procedure:
-
-Checks if the user already has an active session
-
-Prevents multiple desk usage by the same user
-
-Creates a new session with a 90 minute duration
-
-Example usage:
-
-BEGIN
-OTURT_KULLANICI('1011', 11);
-END;
-Technologies Used
-
-Oracle SQL
-
-PL/SQL
-
-Database Triggers
-
-Stored Procedures
-
+Database project developed as part of a university coursework.
